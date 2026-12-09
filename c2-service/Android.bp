@@ -1,0 +1,45 @@
+//
+// SPDX-FileCopyrightText: The Android Open Source Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_defaults {
+    name: "dolby_c2_service_defaults",
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "android.hardware.media.c2@1.0",
+        "libbinder",
+        "libcodec2_hidl@1.0",
+        "libcodec2_vndk",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: ["libcodec2_headers"],
+    relative_install_path: "hw",
+    vendor: true,
+}
+
+// Dolby audio codecs
+cc_binary {
+    name: "vendor.dolby.media.c2@1.0-service",
+    defaults: ["dolby_c2_service_defaults"],
+    shared_libs: ["libcodec2_store_dolby"],
+    cflags: [
+        "-DSERVICE_NAME=\"vendor.dolby.media.c2@1.0-service\"",
+        "-DSTORE_INSTANCE=\"default1\"",
+        "-DBINDER_DRIVER=\"/dev/vndbinder\"",
+    ],
+}
+
+// Dolby Vision codecs
+cc_binary {
+    name: "dolbycodec2",
+    defaults: ["dolby_c2_service_defaults"],
+    shared_libs: ["c2.dolby.store"],
+    cflags: [
+        "-DSERVICE_NAME=\"dolbycodec2\"",
+        "-DSTORE_INSTANCE=\"dolby\"",
+        "-DBINDER_DRIVER=\"/dev/hwbinder\"",
+    ],
+}
